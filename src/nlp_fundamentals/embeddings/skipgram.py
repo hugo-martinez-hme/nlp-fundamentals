@@ -16,10 +16,9 @@
 
 import numpy as np
 import os
-import pickle
 import time
 
-from p1_bpe import ByteLevelBPE
+from nlp_fundamentals.tokenization.serialization import load_tokenizer
 
 
 def sigmoid(x):
@@ -111,12 +110,7 @@ class Trainer:
         # ventanas de contexto no deben cruzar de un documento a otro.
         # Codifica documento a documento, igual que se entrenó el BPE. Tarda unos
         # minutos.
-        # Si guardaste el modelo con `pickle` ejecutando `python p1_bpe.py train`,
-        # pickle registró la clase como `__main__.ByteLevelBPE`. Al importar
-        # ByteLevelBPE a nivel de módulo, pickle puede resolver esa referencia
-        # cuando este script se ejecute como punto de entrada.
-        with open("modelov1.plk", "rb") as f:
-            self.bpe = pickle.load(f)
+        self.bpe = load_tokenizer("modelov1.plk")
 
         self.vocab_size = len(self.bpe.id2bytes)
         self.id2bytes = self.bpe.id2bytes

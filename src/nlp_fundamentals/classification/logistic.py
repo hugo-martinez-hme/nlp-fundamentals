@@ -16,9 +16,8 @@
 # Peso de esta parte de la práctica en la nota: 2/10.
 
 import numpy as np
-import pickle
 
-from p1_bpe import ByteLevelBPE
+from nlp_fundamentals.tokenization.serialization import load_tokenizer
 
 
 def sigmoid(x):
@@ -50,12 +49,6 @@ def load_embeddings(fpath):
             E[token_id] = np.array(parts[1:], dtype=np.float32)
 
     return E
-
-
-def load_tokenizer(model_path):
-    """Carga el tokenizador BPE guardado con pickle."""
-    with open(model_path, "rb") as f:
-        return pickle.load(f)
 
 
 def get_text_embedding(text, bpe, E, normalize=False):

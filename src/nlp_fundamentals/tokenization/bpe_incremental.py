@@ -33,6 +33,7 @@
 import heapq
 import os
 import pickle
+from nlp_fundamentals.tokenization.serialization import load_tokenizer
 import sys
 import time
 from typing import Dict, Iterable, List, Optional, Set, Tuple
@@ -275,9 +276,9 @@ class IncrementalByteLevelBPE:
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Uso:")
-        print("  python p1_bpe_incremental.py train <corpus> <modelo> [vocab_size]")
-        print("  python p1_bpe_incremental.py eval <modelo> <texto>")
-        print("  python p1_bpe_incremental.py compare <corpus> [vocab_size]")
+        print("  python -m nlp_fundamentals.tokenization.bpe_incremental train <corpus> <modelo> [vocab_size]")
+        print("  python -m nlp_fundamentals.tokenization.bpe_incremental eval <modelo> <texto>")
+        print("  python -m nlp_fundamentals.tokenization.bpe_incremental compare <corpus> [vocab_size]")
         sys.exit(1)
 
     cmd = sys.argv[1].lower()
@@ -288,6 +289,8 @@ if __name__ == "__main__":
 
         with open(corpus_path, "r", encoding="utf-8", errors="replace") as f:
             lines = [line.rstrip("\r\n") for line in f]
+
+        from nlp_fundamentals.tokenization.bpe_incremental import IncrementalByteLevelBPE
 
         bpe = IncrementalByteLevelBPE()
         bpe.train(lines, vocab_size=target_vsize)
@@ -305,8 +308,7 @@ if __name__ == "__main__":
             with open(text, "r", encoding="utf-8", errors="replace") as f:
                 text = f.read()
 
-        with open(model_path, "rb") as f:
-            bpe: IncrementalByteLevelBPE = pickle.load(f)
+        bpe = load_tokenizer(model_path)
 
         ids = bpe.encode(text)
         decoded = bpe.decode(ids)
@@ -317,7 +319,7 @@ if __name__ == "__main__":
         print("Texto intacto:", text == decoded)
 
     elif cmd == "compare":
-        from p1_bpe import ByteLevelBPE
+        from nlp_fundamentals.tokenization.bpe import ByteLevelBPE
 
         corpus_path = sys.argv[2]
         v_size = int(sys.argv[3]) if len(sys.argv) > 3 else 400

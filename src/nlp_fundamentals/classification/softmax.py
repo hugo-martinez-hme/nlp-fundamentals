@@ -20,8 +20,7 @@ import matplotlib
 matplotlib.use("Agg")  # Modo no interactivo para guardar figuras sin bloquear.
 import matplotlib.pyplot as plt
 
-from p1_bpe import ByteLevelBPE
-from p2_classifier import (
+from nlp_fundamentals.classification.logistic import (
     load_embeddings,
     load_tokenizer,
     get_text_embedding,

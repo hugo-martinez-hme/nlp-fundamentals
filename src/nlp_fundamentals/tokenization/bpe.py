@@ -19,6 +19,7 @@
 # * v2 (parte 2): 1/10
 
 import pickle
+from nlp_fundamentals.tokenization.serialization import load_tokenizer
 import sys
 from typing import Dict, Iterable, List, Optional, Tuple
 
@@ -175,6 +176,8 @@ if __name__ == "__main__":
         with open(corpus_path, "r", encoding="utf-8", errors="replace") as f:
             lines = [line.rstrip("\r\n") for line in f]
 
+        from nlp_fundamentals.tokenization.bpe import ByteLevelBPE
+
         bpe = ByteLevelBPE()
         bpe.train(lines, vocab_size=target_vsize)
 
@@ -187,8 +190,7 @@ if __name__ == "__main__":
     elif cmd == "eval":
         model_path, text = sys.argv[2], sys.argv[3]
 
-        with open(model_path, "rb") as f:
-            bpe: ByteLevelBPE = pickle.load(f)
+        bpe = load_tokenizer(model_path)
 
         ids = bpe.encode(text)
         decoded = bpe.decode(ids)

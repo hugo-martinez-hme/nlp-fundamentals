@@ -1,19 +1,22 @@
 """Small deterministic smoke tests; no external data required."""
 import contextlib
 import io
-from pathlib import Path
 import random
+import pickle
+import subprocess
 import sys
+import tempfile
+from pathlib import Path
 import unittest
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from p1_bpe import ByteLevelBPE
-from p1_bpe_incremental import IncrementalByteLevelBPE
-from p2_classifier import LogisticRegression, get_text_embedding, standardize_features
-from p2_softmax import SoftmaxRegression, confusion_matrix, compute_metrics
-from p2_skipgram_vectorized import VectorizedTrainer
+from nlp_fundamentals.tokenization.bpe import ByteLevelBPE
+from nlp_fundamentals.tokenization.bpe_incremental import IncrementalByteLevelBPE
+from nlp_fundamentals.tokenization.serialization import load_tokenizer
+from nlp_fundamentals.classification.logistic import LogisticRegression, get_text_embedding, standardize_features
+from nlp_fundamentals.classification.softmax import SoftmaxRegression, confusion_matrix, compute_metrics
+from nlp_fundamentals.embeddings.skipgram_vectorized import VectorizedTrainer
 
 
 class TokenizerTests(unittest.TestCase):
@@ -45,6 +48,35 @@ class TokenizerTests(unittest.TestCase):
             self.assertEqual(base.merges, incremental.merges)
             for text in corpus:
                 self.assertEqual(base.encode(text), incremental.encode(text))
+
+
+    def test_legacy_pickle_names(self):
+        for cls, module in ((ByteLevelBPE, "bpe"), (IncrementalByteLevelBPE, "bpe_incremental")):
+            model = cls()
+            model.train(["hola hola", "hola mundo"], vocab_size=270)
+            payload = pickle.dumps(model, protocol=0)
+            canonical = f"cnlp_fundamentals.tokenization.{module}\n{cls.__name__}\n".encode()
+            self.assertIn(canonical, payload)
+            for legacy in ("__main__", f"p1_{module}"):
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "model.plk"
+                    path.write_bytes(payload.replace(canonical, f"c{legacy}\n{cls.__name__}\n".encode()))
+                    loaded = load_tokenizer(path)
+                    self.assertIsInstance(loaded, cls)
+                    self.assertEqual(model.encode("hola mundo"), loaded.encode("hola mundo"))
+
+    def test_module_cli_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = Path(tmp) / "corpus.txt"
+            corpus.write_text("hola hola\nhola mundo\n", encoding="utf-8")
+            for module, cls in (("bpe", ByteLevelBPE), ("bpe_incremental", IncrementalByteLevelBPE)):
+                model_path = Path(tmp) / f"{module}.plk"
+                cmd = [sys.executable, "-m", f"nlp_fundamentals.tokenization.{module}"]
+                subprocess.run([*cmd, "train", str(corpus), str(model_path), "270"], check=True, capture_output=True)
+                model = load_tokenizer(model_path)
+                self.assertIsInstance(model, cls)
+                result = subprocess.run([*cmd, "eval", str(model_path), "¡hola!"], check=True, capture_output=True, text=True)
+                self.assertIn("Texto intacto: True", result.stdout)
 
 
 class ClassifierTests(unittest.TestCase):
