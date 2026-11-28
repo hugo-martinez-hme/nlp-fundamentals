@@ -1,0 +1,24 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+# Local datasets and generated models
+data/*
+!data/README.md
+*.plk
+*.pkl
+*.npy
+*.npz
+/embeddings.txt
+/comparativa_vectorizado.png
+/confusion_matrix_softmax.png
+# Local artifacts
+*.zip
+*:Zone.Identifier
+.DS_Store

@@ -1,0 +1,284 @@
+================================================================================
+RESULTADOS DE LA PRÁCTICA 2 - PLN
+================================================================================
+
+================================================================================
+Salida de p2_skipgram.py
+================================================================================
+
+Epoch 1/5 - loss: 2.695390 - pairs: 1332926 - lr: 0.040001 - time: 38.02s
+Epoch 2/5 - loss: 2.699479 - pairs: 1332382 - lr: 0.030002 - time: 38.04s
+Epoch 3/5 - loss: 2.710181 - pairs: 1331294 - lr: 0.020003 - time: 37.85s
+Epoch 4/5 - loss: 2.717294 - pairs: 1332854 - lr: 0.010004 - time: 38.19s
+Epoch 5/5 - loss: 2.720435 - pairs: 1329776 - lr: 0.000005 - time: 38.91s
+
+================================================================================
+Salida de p2_classifier.py
+================================================================================
+
+Train: 700 ejemplos, Test: 400 ejemplos
+Dimensiones de las características: 100
+Epoch 1/1000 - loss: 0.683328
+Epoch 100/1000 - loss: 0.322321
+Epoch 200/1000 - loss: 0.309914
+Epoch 300/1000 - loss: 0.304004
+Epoch 400/1000 - loss: 0.300353
+Epoch 500/1000 - loss: 0.297875
+Epoch 600/1000 - loss: 0.296113
+Epoch 700/1000 - loss: 0.294824
+Epoch 800/1000 - loss: 0.293861
+Epoch 900/1000 - loss: 0.293130
+Epoch 1000/1000 - loss: 0.292567
+Accuracy train: 0.8829
+Accuracy test:  0.7575
+
+================================================================================
+Salida de p2_softmax.py
+================================================================================
+
+Train: 2100 ejemplos, Test: 1200 ejemplos
+Dimensiones: 100, Clases: 6
+Epoch 1/1000 - loss: 1.800189
+Epoch 100/1000 - loss: 1.134565
+Epoch 200/1000 - loss: 1.109742
+Epoch 300/1000 - loss: 1.099269
+Epoch 400/1000 - loss: 1.093390
+Epoch 500/1000 - loss: 1.089593
+Epoch 600/1000 - loss: 1.086908
+Epoch 700/1000 - loss: 1.084887
+Epoch 800/1000 - loss: 1.083296
+Epoch 900/1000 - loss: 1.082003
+Epoch 1000/1000 - loss: 1.080928
+
+=== Matriz de confusión (filas: real, columnas: predicción) ===
+Real / Pred              comp.graph rec.autosrec.motorc   sci.med sci.spacetalk.polit
+comp.graphics                   131        14        21        10        17         7
+rec.autos                        37        70        31        23        28        11
+rec.motorcycles                  18        37        95        18        18        14
+sci.med                          23        19        16       104        21        17
+sci.space                        25        32        22        28        74        19
+talk.politics.mideast             6        11        20        15        29       119
+
+=== Métricas por clase ===
+Clase                      Precision     Recall         F1
+comp.graphics                 0.5458     0.6550     0.5955
+rec.autos                     0.3825     0.3500     0.3655
+rec.motorcycles               0.4634     0.4750     0.4691
+sci.med                       0.5253     0.5200     0.5226
+sci.space                     0.3957     0.3700     0.3824
+talk.politics.mideast         0.6364     0.5950     0.6150
+
+Accuracy:  0.4942
+F1 Macro:  0.4917
+F1 Micro:  0.4942
+Figura guardada en confusion_matrix_softmax.png
+
+================================================================================
+Salida de p2_skipgram_vectorized.py
+================================================================================
+
+
+=== Entrenando versión original (bucles) ===
+Epoch 1/5 - loss: 2.695390 - pairs: 1332926 - lr: 0.040001 - time: 37.74s
+Epoch 2/5 - loss: 2.699479 - pairs: 1332382 - lr: 0.030002 - time: 37.56s
+Epoch 3/5 - loss: 2.710181 - pairs: 1331294 - lr: 0.020003 - time: 37.78s
+Epoch 4/5 - loss: 2.717294 - pairs: 1332854 - lr: 0.010004 - time: 37.56s
+Epoch 5/5 - loss: 2.720435 - pairs: 1329776 - lr: 0.000005 - time: 37.82s
+
+Tokenizando conjuntos de evaluación...
+Epoch 1/1000 - loss: 0.683328
+Epoch 100/1000 - loss: 0.322321
+Epoch 200/1000 - loss: 0.309914
+Epoch 300/1000 - loss: 0.304003
+Epoch 400/1000 - loss: 0.300353
+Epoch 500/1000 - loss: 0.297875
+Epoch 600/1000 - loss: 0.296113
+Epoch 700/1000 - loss: 0.294824
+Epoch 800/1000 - loss: 0.293861
+Epoch 900/1000 - loss: 0.293130
+Epoch 1000/1000 - loss: 0.292567
+Epoch 1/1000 - loss: 1.800189
+Epoch 100/1000 - loss: 1.134565
+Epoch 200/1000 - loss: 1.109743
+Epoch 300/1000 - loss: 1.099269
+Epoch 400/1000 - loss: 1.093390
+Epoch 500/1000 - loss: 1.089593
+Epoch 600/1000 - loss: 1.086908
+Epoch 700/1000 - loss: 1.084887
+Epoch 800/1000 - loss: 1.083296
+Epoch 900/1000 - loss: 1.082003
+Epoch 1000/1000 - loss: 1.080928
+
+=== Entrenando versión vectorizada (batch_size=64) ===
+Epoch 1/5 - loss: 2.694282 - pairs: 1332588 - lr: 0.040001 - time: 8.70s
+Epoch 2/5 - loss: 2.672107 - pairs: 1334002 - lr: 0.030002 - time: 8.82s
+Epoch 3/5 - loss: 2.666035 - pairs: 1333489 - lr: 0.020003 - time: 8.90s
+Epoch 4/5 - loss: 2.657776 - pairs: 1330734 - lr: 0.010004 - time: 8.84s
+Epoch 5/5 - loss: 2.647052 - pairs: 1332113 - lr: 0.000005 - time: 8.81s
+Epoch 1/1000 - loss: 0.703191
+Epoch 100/1000 - loss: 0.299185
+Epoch 200/1000 - loss: 0.287235
+Epoch 300/1000 - loss: 0.282316
+Epoch 400/1000 - loss: 0.279463
+Epoch 500/1000 - loss: 0.277547
+Epoch 600/1000 - loss: 0.276150
+Epoch 700/1000 - loss: 0.275078
+Epoch 800/1000 - loss: 0.274224
+Epoch 900/1000 - loss: 0.273527
+Epoch 1000/1000 - loss: 0.272948
+Epoch 1/1000 - loss: 1.805436
+Epoch 100/1000 - loss: 1.117324
+Epoch 200/1000 - loss: 1.097333
+Epoch 300/1000 - loss: 1.088737
+Epoch 400/1000 - loss: 1.083769
+Epoch 500/1000 - loss: 1.080510
+Epoch 600/1000 - loss: 1.078203
+Epoch 700/1000 - loss: 1.076482
+Epoch 800/1000 - loss: 1.075150
+Epoch 900/1000 - loss: 1.074089
+Epoch 1000/1000 - loss: 1.073226
+
+=== Entrenando versión vectorizada (batch_size=256) ===
+Epoch 1/5 - loss: 2.695246 - pairs: 1332588 - lr: 0.040002 - time: 8.17s
+Epoch 2/5 - loss: 2.672369 - pairs: 1334121 - lr: 0.030003 - time: 8.15s
+Epoch 3/5 - loss: 2.666904 - pairs: 1334527 - lr: 0.020005 - time: 8.23s
+Epoch 4/5 - loss: 2.657558 - pairs: 1330018 - lr: 0.010005 - time: 8.61s
+Epoch 5/5 - loss: 2.647400 - pairs: 1332807 - lr: 0.000006 - time: 8.58s
+Epoch 1/1000 - loss: 0.701714
+Epoch 100/1000 - loss: 0.308201
+Epoch 200/1000 - loss: 0.294427
+Epoch 300/1000 - loss: 0.288620
+Epoch 400/1000 - loss: 0.285269
+Epoch 500/1000 - loss: 0.283005
+Epoch 600/1000 - loss: 0.281328
+Epoch 700/1000 - loss: 0.280012
+Epoch 800/1000 - loss: 0.278940
+Epoch 900/1000 - loss: 0.278043
+Epoch 1000/1000 - loss: 0.277278
+Epoch 1/1000 - loss: 1.802860
+Epoch 100/1000 - loss: 1.109126
+Epoch 200/1000 - loss: 1.086478
+Epoch 300/1000 - loss: 1.076456
+Epoch 400/1000 - loss: 1.070530
+Epoch 500/1000 - loss: 1.066598
+Epoch 600/1000 - loss: 1.063817
+Epoch 700/1000 - loss: 1.061768
+Epoch 800/1000 - loss: 1.060212
+Epoch 900/1000 - loss: 1.059004
+Epoch 1000/1000 - loss: 1.058050
+
+=== Entrenando versión vectorizada (batch_size=1024) ===
+Epoch 1/5 - loss: 2.699005 - pairs: 1332588 - lr: 0.040004 - time: 7.58s
+Epoch 2/5 - loss: 2.673202 - pairs: 1334077 - lr: 0.030008 - time: 7.55s
+Epoch 3/5 - loss: 2.666912 - pairs: 1333755 - lr: 0.020007 - time: 7.72s
+Epoch 4/5 - loss: 2.657770 - pairs: 1330538 - lr: 0.010007 - time: 7.60s
+Epoch 5/5 - loss: 2.647635 - pairs: 1332383 - lr: 0.000006 - time: 7.47s
+Epoch 1/1000 - loss: 0.705477
+Epoch 100/1000 - loss: 0.310893
+Epoch 200/1000 - loss: 0.296822
+Epoch 300/1000 - loss: 0.290128
+Epoch 400/1000 - loss: 0.286006
+Epoch 500/1000 - loss: 0.283161
+Epoch 600/1000 - loss: 0.281072
+Epoch 700/1000 - loss: 0.279482
+Epoch 800/1000 - loss: 0.278240
+Epoch 900/1000 - loss: 0.277254
+Epoch 1000/1000 - loss: 0.276460
+Epoch 1/1000 - loss: 1.798972
+Epoch 100/1000 - loss: 1.087170
+Epoch 200/1000 - loss: 1.063873
+Epoch 300/1000 - loss: 1.054498
+Epoch 400/1000 - loss: 1.049437
+Epoch 500/1000 - loss: 1.046333
+Epoch 600/1000 - loss: 1.044280
+Epoch 700/1000 - loss: 1.042852
+Epoch 800/1000 - loss: 1.041824
+Epoch 900/1000 - loss: 1.041062
+Epoch 1000/1000 - loss: 1.040485
+
+=== Entrenando versión vectorizada (batch_size=4096) ===
+Epoch 1/5 - loss: 2.899954 - pairs: 1332588 - lr: 0.040011 - time: 8.50s
+Epoch 2/5 - loss: 2.697053 - pairs: 1333217 - lr: 0.030017 - time: 8.64s
+Epoch 3/5 - loss: 2.671869 - pairs: 1333619 - lr: 0.020021 - time: 8.51s
+Epoch 4/5 - loss: 2.658853 - pairs: 1330592 - lr: 0.010030 - time: 8.76s
+Epoch 5/5 - loss: 2.647498 - pairs: 1332219 - lr: 0.000013 - time: 8.31s
+Epoch 1/1000 - loss: 0.699358
+Epoch 100/1000 - loss: 0.296275
+Epoch 200/1000 - loss: 0.280812
+Epoch 300/1000 - loss: 0.273374
+Epoch 400/1000 - loss: 0.268705
+Epoch 500/1000 - loss: 0.265416
+Epoch 600/1000 - loss: 0.262945
+Epoch 700/1000 - loss: 0.261013
+Epoch 800/1000 - loss: 0.259461
+Epoch 900/1000 - loss: 0.258189
+Epoch 1000/1000 - loss: 0.257131
+Epoch 1/1000 - loss: 1.800332
+Epoch 100/1000 - loss: 1.094448
+Epoch 200/1000 - loss: 1.074678
+Epoch 300/1000 - loss: 1.066464
+Epoch 400/1000 - loss: 1.061834
+Epoch 500/1000 - loss: 1.058864
+Epoch 600/1000 - loss: 1.056809
+Epoch 700/1000 - loss: 1.055315
+Epoch 800/1000 - loss: 1.054188
+Epoch 900/1000 - loss: 1.053313
+Epoch 1000/1000 - loss: 1.052619
+
+==========================================================================================
+Versión                   Batch   Tiempo (s)    Acc Bin     Acc SM   F1 Macro   F1 Micro
+==========================================================================================
+original (bucles)             -       188.46     0.7575     0.4942     0.4917     0.4942
+vectorizado                  64        44.07     0.7500     0.5008     0.5005     0.5008
+vectorizado                 256        41.75     0.7475     0.4975     0.4966     0.4975
+vectorizado                1024        37.91     0.7575     0.5083     0.5056     0.5083
+vectorizado                4096        42.71     0.7675     0.4967     0.4943     0.4967
+==========================================================================================
+Figura comparativa guardada en comparativa_vectorizado.png
+
+================================================================================
+ANÁLISIS GLOBAL
+================================================================================
+
+Skip-gram (p2_skipgram.py)
+--------------------------
+La versión de bucles completa 5 épocas en ~188 segundos gracias al
+cache de tokenización (data/corpus_full.txt.ids.npy). Sin embargo,
+la pérdida media por par no desciende; sube de 2.695 a 2.720. Esto
+sugiere que, con lr=0.05 y cinco negativos, el gradiente es demasiado
+ruidoso y el modelo rebota cerca de un mínimo.
+
+Clasificador binario (p2_classifier.py)
+---------------------------------------
+Con embeddings promediadas, normalizadas y estandarizadas, el modelo
+alcanza un 88.29% de accuracy en entrenamiento y un 75.75% en test,
+lo que indica un ligero sobreajuste pero una buena capacidad de
+generalización para distinguir sci.crypt de sci.electronics.
+
+Clasificador multinomial (p2_softmax.py)
+----------------------------------------
+El clasificador softmax de 6 clases obtiene un 49.42% de accuracy,
+valor que triplica ampliamente el azar (16.7%) y logra que todas las
+clases tengan su máximo en la diagonal principal de la matriz de
+confusión. Es un resultado sólido si se tiene en cuenta que el
+tokenizador BPE tiene un vocabulario compacto de 500 tokens
+(subpalabras) y que cada documento se resume mediante la media simple
+de sus embeddings. Las clases más diferenciadas son comp.graphics y
+talk.politics.mideast, mientras que rec.autos y sci.space presentan
+más confusión entre sí.
+
+Vectorización (p2_skipgram_vectorized.py)
+-----------------------------------------
+La implementación vectorizada es entre 4 y 5 veces más rápida que la
+de bucles y consigue reducir la pérdida en cada época (por ejemplo, de
+2.694 a 2.647 con batch_size=64). Esta mejora se debe a dos factores:
+(1) se barajan globalmente todos los pares de cada época antes de
+procesarlos, rompiendo la fuerte correlación secuencial de actualizar
+documento a documento en orden, y (2) la actualización por mini-lotes
+promedia el ruido de las muestras negativas, dando pasos más estables.
+La evaluación se acelera tokenizando los cuatro conjuntos de
+clasificación una sola vez y promediando las embeddings para cada
+matriz entrenada. Los tamaños de lote 256 y 1024 ofrecen el mejor
+equilibrio entre tiempo y calidad; 1024 destaca en softmax (50.83%) y
+4096 en binario (76.75%).
+
