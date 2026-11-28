@@ -85,6 +85,7 @@ Run commands from the repository root. Python 3.11 is used in the proposed CI co
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m pip install --no-deps -e .
 python -m unittest discover -s tests -v
 ```
 
@@ -92,34 +93,40 @@ python -m unittest discover -s tests -v
 
 ```bash
 printf 'hello world\nhello NLP\nhola mundo\nhola PLN\n' > data/demo.txt
-python src/p1_bpe_incremental.py compare data/demo.txt 300
-python src/p1_bpe_incremental.py train data/demo.txt data/demo.plk 300
-python src/p1_bpe_incremental.py eval data/demo.plk 'hello, ¡hola! 🌍'
+python -m nlp_fundamentals.tokenization.bpe_incremental compare data/demo.txt 300
+python -m nlp_fundamentals.tokenization.bpe_incremental train data/demo.txt data/demo.plk 300
+python -m nlp_fundamentals.tokenization.bpe_incremental eval data/demo.plk 'hello, ¡hola! 🌍'
 ```
 
 ### Run the embedding and classifier experiments
 
-See [data/README.md](data/README.md) for the required local inputs and security notes. For the original P2 results, use your trusted original `modelov1.plk` and the original datasets. To train a fresh baseline tokenizer instead, use `python src/p1_bpe.py train data/corpus_full.txt modelov1.plk 500` (potentially slow and not guaranteed to recreate the original model).
+See [data/README.md](data/README.md) for the required local inputs and security notes. For the original P2 results, use your trusted original `modelov1.plk` and the original datasets. To train a fresh baseline tokenizer instead, use `python -m nlp_fundamentals.tokenization.bpe train data/corpus_full.txt modelov1.plk 500` (potentially slow and not guaranteed to recreate the original model).
 
 ```bash
-python src/p2_skipgram.py
-python src/p2_classifier.py
-python src/p2_softmax.py
-python src/p2_skipgram_vectorized.py
+python -m nlp_fundamentals.embeddings.skipgram
+python -m nlp_fundamentals.classification.logistic
+python -m nlp_fundamentals.classification.softmax
+python -m nlp_fundamentals.embeddings.skipgram_vectorized
 ```
+
+Run the modules with `python -m` as shown; the editable install makes the package importable. Only load trusted pickle files. The compatibility loader supports historical tokenizer class names.
 
 The first script writes `data/embeddings.txt`; the next two evaluate those embeddings. The last independently trains and compares the loop and four vectorized configurations. Generated plots are written to the root and ignored by Git; the original figures in `results/` remain unchanged.
 
 ## Repository layout
 
 ```text
-src/
-  p1_bpe.py                   Baseline BPE
-  p1_bpe_incremental.py       Incremental BPE
-  p2_skipgram.py              Loop-based Skip-gram
-  p2_skipgram_vectorized.py   Batched Skip-gram and comparison
-  p2_classifier.py            Binary logistic regression
-  p2_softmax.py               Multiclass softmax and metrics
+src/nlp_fundamentals/
+  tokenization/
+    bpe.py                    Baseline BPE
+    bpe_incremental.py        Incremental BPE
+    serialization.py          Legacy tokenizer loading
+  embeddings/
+    skipgram.py               Loop-based Skip-gram
+    skipgram_vectorized.py    Batched Skip-gram and comparison
+  classification/
+    logistic.py               Binary logistic regression
+    softmax.py                Multiclass softmax and metrics
 tests/                        Synthetic-data smoke tests
 data/README.md                Local dataset setup
 docs/                         Original BPE report

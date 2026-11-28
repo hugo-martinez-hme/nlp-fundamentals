@@ -33,16 +33,15 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from p1_bpe import ByteLevelBPE
 
 # Reutilizamos la versión de bucles y las funciones de carga y evaluación.
-from p2_skipgram import sigmoid, Trainer as LoopTrainer
-from p2_classifier import (
+from nlp_fundamentals.embeddings.skipgram import sigmoid, Trainer as LoopTrainer
+from nlp_fundamentals.classification.logistic import (
     LogisticRegression,
     accuracy as bin_accuracy,
     standardize_features,
 )
-from p2_softmax import (
+from nlp_fundamentals.classification.softmax import (
     SoftmaxRegression,
     confusion_matrix,
     compute_metrics,
