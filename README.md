@@ -1,5 +1,9 @@
 # NLP Fundamentals
 
+![Tests](https://github.com/hugo-martinez-hme/nlp-fundamentals/actions/workflows/tests.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+
 Byte-level tokenization, subword embeddings and text classification implemented from first principles in Python and NumPy, with an emphasis on algorithmic efficiency and empirical evaluation.
 
 Originally developed as two university NLP projects. This repository brings the implementations and experimental reports together as a single pipeline. No PyTorch, TensorFlow, scikit-learn or external tokenizer is used.
