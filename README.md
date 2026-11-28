@@ -147,4 +147,4 @@ results/                      Historical logs and figures
 
 ## Attribution and licensing
 
-Developed as university coursework by Hugo Martínez Estévez. Some original comments contain assignment instructions. Verify the course's publication policy, third-party material permissions and dataset licensing before making this repository public. No open-source license is asserted in this prepared version.
+Developed as university coursework by Hugo Martínez Estévez. Some original comments contain assignment instructions.
